@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор квадратных уравнений</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Навигационное меню -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-calculator"></i> Квадратные уравнения
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link active" id="home-link">Главная</a>
+                <a href="#" class="nav-link" id="history-link">История поиска</a>
+                <button id="theme-toggle" class="theme-toggle" title="Переключить тему">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главная страница -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <header class="page-header">
+                <h1><i class="fas fa-square-root-alt"></i> Решение квадратных уравнений</h1>
+                <p class="subtitle">Введите коэффициенты a, b и c для уравнения вида ax² + bx + c = 0</p>
+            </header>
+            
+            <div class="equation-form card">
+                <div id="error-message" class="error-message" style="display: none;">
+                    <i class="fas fa-exclamation-circle"></i> Введите все коэффициенты
+                </div>
+                
+                <form id="quadratic-form">
+                    <div class="equation-input">
+                        <div class="input-group">
+                            <input type="number" id="a" step="any" placeholder="a" value="1">
+                            <label for="a">коэффициент a</label>
+                        </div>
+                        <span class="equation-part">x<sup>2</sup> +</span>
+                        
+                        <div class="input-group">
+                            <input type="number" id="b" step="any" placeholder="b" value="-3">
+                            <label for="b">коэффициент b</label>
+                        </div>
+                        <span class="equation-part">x +</span>
+                        
+                        <div class="input-group">
+                            <input type="number" id="c" step="any" placeholder="c" value="2">
+                            <label for="c">коэффициент c</label>
+                        </div>
+                        <span class="equation-part">= 0</span>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="solve-button">
+                            <i class="fas fa-calculator"></i> Найти корни
+                        </button>
+                        <button type="button" id="example-button" class="secondary-button">
+                            <i class="fas fa-lightbulb"></i> Пример
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Блок загрузки -->
+            <div id="loading" class="loading-container card" style="display: none;">
+                <div class="spinner"></div>
+                <p>Решаем уравнение...</p>
+            </div>
+            
+            <!-- Блок решения -->
+            <div id="solution-container" class="solution-container card" style="display: none;">
+                <div class="solution-header">
+                    <h3><i class="fas fa-clipboard-check"></i> Решение уравнения</h3>
+                    <button id="copy-solution" class="copy-button" title="Скопировать решение">
+                        <i class="far fa-copy"></i> Копировать
+                    </button>
+                </div>
+                <div id="solution-content">
+                    <!-- Решение будет вставлено здесь -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница истории -->
+    <div id="history-page" class="page">
+        <div class="container">
+            <header class="page-header">
+                <h1><i class="fas fa-history"></i> История поиска</h1>
+                <p class="subtitle">Все решённые уравнения сохраняются в вашем браузере</p>
+            </header>
+            
+            <div class="history-actions card">
+                <div class="history-stats">
+                    <span id="history-count">0</span> уравнений решено
+                </div>
+                <div class="history-controls">
+                    <button id="clear-history" class="clear-button">
+                        <i class="fas fa-trash"></i> Очистить историю
+                    </button>
+                    <button id="export-history" class="secondary-button">
+                        <i class="fas fa-download"></i> Экспорт
+                    </button>
+                </div>
+            </div>
+            
+            <div id="history-list" class="history-list">
+                <!-- История будет вставлена здесь -->
+            </div>
+            
+            <div id="empty-history" class="empty-history card">
+                <i class="fas fa-history"></i>
+                <h3>История поиска пуста</h3>
+                <p>Решите несколько уравнений, и они появятся здесь</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление о копировании -->
+    <div id="copy-notification" class="notification">
+        <i class="fas fa-check-circle"></i> Решение скопировано в буфер обмена!
+    </div>
+
+    <!-- Импорт скриптов -->
+    <script src="equation-solver.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
